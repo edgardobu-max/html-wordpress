@@ -86,16 +86,11 @@
                 <h4 class="footer-widget-title">El Sitio</h4>
                 <ul class="footer-site-list">
                     <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Inicio</a></li>
-                    <?php if ( get_page_by_path( 'acerca-de' ) ) : ?>
-                        <li><a href="<?php echo esc_url( home_url( '/acerca-de/' ) ); ?>">Acerca de</a></li>
-                    <?php endif; ?>
-                    <?php if ( get_page_by_path( 'contacto' ) ) : ?>
-                        <li><a href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Contacto</a></li>
-                    <?php endif; ?>
-                    <?php if ( get_page_by_path( 'privacidad' ) ) : ?>
-                        <li><a href="<?php echo esc_url( home_url( '/privacidad/' ) ); ?>">Política de Privacidad</a></li>
-                    <?php endif; ?>
-                    <li><a href="<?php echo esc_url( home_url( '/aviso-legal/' ) ); ?>">Aviso Legal</a></li>
+                    <li><a href="<?php echo esc_url( nad3_legal_url( 'acerca-de' ) ); ?>">Acerca de</a></li>
+                    <li><a href="<?php echo esc_url( nad3_legal_url( 'contacto' ) ); ?>">Contacto</a></li>
+                    <li><a href="<?php echo esc_url( nad3_legal_url( 'privacidad' ) ); ?>">Política de Privacidad</a></li>
+                    <li><a href="<?php echo esc_url( nad3_legal_url( 'terminos' ) ); ?>">Términos de Uso</a></li>
+                    <li><a href="<?php echo esc_url( nad3_legal_url( 'cookies' ) ); ?>">Política de Cookies</a></li>
                     <?php wp_nav_menu( [
                         'theme_location' => 'secondary',
                         'container'      => false,

@@ -224,3 +224,78 @@
   }); // DOMContentLoaded
 
 })(window.jQuery || { fn: {} });
+
+/* ─────────────────────────────────────────────
+   LEGAL PAGE TABS
+───────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', function () {
+
+  var tabNav = document.querySelector('.legal-tabs-nav');
+  if (!tabNav) return;
+
+  var tabBtns   = document.querySelectorAll('.legal-tab-btn');
+  var tabPanels = document.querySelectorAll('.legal-tab-panel');
+
+  function activateTab(slug) {
+    tabBtns.forEach(function (btn) {
+      var isActive = btn.dataset.tab === slug;
+      btn.classList.toggle('legal-tab-btn--active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    tabPanels.forEach(function (panel) {
+      var isActive = panel.id === 'panel-' + slug;
+      panel.classList.toggle('legal-tab-panel--active', isActive);
+      if (isActive) {
+        panel.removeAttribute('hidden');
+      } else {
+        panel.setAttribute('hidden', '');
+      }
+    });
+
+    // Actualizar URL sin recargar
+    var url = new URL(window.location.href);
+    url.searchParams.set('tab', slug);
+    window.history.replaceState({}, '', url.toString());
+  }
+
+  // Click en tabs nav
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      activateTab(btn.dataset.tab);
+      // Scroll suave al inicio de los tabs
+      tabNav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Click en links internos del contenido que tienen data-tab
+  document.querySelectorAll('.legal-tab-link[data-tab]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var targetTab = link.dataset.tab;
+      activateTab(targetTab);
+      tabNav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Leer tab desde URL al cargar
+  var urlParams = new URLSearchParams(window.location.search);
+  var urlTab = urlParams.get('tab');
+  if (urlTab) {
+    var validTabBtn = document.querySelector('.legal-tab-btn[data-tab="' + urlTab + '"]');
+    if (validTabBtn) {
+      activateTab(urlTab);
+    }
+  }
+
+  // Leer tab desde hash (#privacidad) — compatibilidad con links del footer
+  var hash = window.location.hash.replace('#', '');
+  if (hash) {
+    var hashTabBtn = document.querySelector('.legal-tab-btn[data-tab="' + hash + '"]');
+    if (hashTabBtn) {
+      activateTab(hash);
+    }
+  }
+
+});

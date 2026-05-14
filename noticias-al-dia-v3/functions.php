@@ -383,6 +383,66 @@ function nad3_schema_article() {
 add_action( 'wp_head', 'nad3_schema_article', 20 );
 
 // ─────────────────────────────────────────────
-// Cargar adsense.php
+// Cargar adsense.php y legal-content.php
 // ─────────────────────────────────────────────
 require_once NAD3_DIR . '/inc/adsense.php';
+require_once NAD3_DIR . '/inc/legal-content.php';
+
+// ─────────────────────────────────────────────
+// 18. AUTO-CREAR PÁGINA LEGAL AL ACTIVAR TEMA
+// ─────────────────────────────────────────────
+function nad3_create_legal_page() {
+    // Verificar si ya existe la página /legal/
+    $existing = get_page_by_path( 'legal' );
+    if ( $existing ) {
+        // Si existe pero no tiene el template correcto, asignarlo
+        if ( get_page_template_slug( $existing->ID ) !== 'page-legal.php' ) {
+            update_post_meta( $existing->ID, '_wp_page_template', 'page-legal.php' );
+        }
+        return;
+    }
+
+    // Crear la página
+    $page_id = wp_insert_post( [
+        'post_title'     => 'Legal — Privacidad, Términos y Cookies',
+        'post_name'      => 'legal',
+        'post_status'    => 'publish',
+        'post_type'      => 'page',
+        'post_content'   => '',
+        'comment_status' => 'closed',
+        'ping_status'    => 'closed',
+        'meta_input'     => [
+            '_wp_page_template' => 'page-legal.php',
+        ],
+    ] );
+
+    if ( $page_id && ! is_wp_error( $page_id ) ) {
+        // Guardar ID en opciones para referencia futura
+        update_option( 'nad3_legal_page_id', $page_id );
+    }
+}
+add_action( 'after_switch_theme', 'nad3_create_legal_page' );
+
+// También ejecutar en init por si se activa por WP-CLI o sin trigger normal
+add_action( 'init', function() {
+    if ( ! get_option( 'nad3_legal_page_created' ) ) {
+        nad3_create_legal_page();
+        update_option( 'nad3_legal_page_created', '1' );
+    }
+} );
+
+// ─────────────────────────────────────────────
+// 19. HELPER: URL de la página legal
+// ─────────────────────────────────────────────
+function nad3_legal_url( $tab = '' ) {
+    $page = get_page_by_path( 'legal' );
+    if ( $page ) {
+        $base = get_permalink( $page->ID );
+    } else {
+        $base = home_url( '/legal/' );
+    }
+    if ( $tab ) {
+        return add_query_arg( 'tab', $tab, $base );
+    }
+    return $base;
+}
