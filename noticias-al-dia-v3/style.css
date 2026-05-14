@@ -1,0 +1,17 @@
+/*
+Theme Name: Noticias Al Día v3
+Theme URI: https://noticiasaldiaoficial.com
+Author: Noticias Al Día
+Author URI: https://noticiasaldiaoficial.com
+Description: Tema editorial estilo New York Times para el portal de noticias Noticias Al Día. Diseño limpio, tipografía serif, jerarquía visual clara y acento rojo.
+Version: 3.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: noticias-al-dia-v3
+Tags: news, magazine, editorial, responsive, custom-menu, custom-logo, featured-images, threaded-comments, translation-ready
+*/
+
+/* Este archivo es el header del tema. Los estilos principales están en assets/css/main.css */
